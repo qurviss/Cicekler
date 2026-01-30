@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMET</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:#050008;
+  overflow:hidden;
+  font-family:system-ui;
+}
+
+.container{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+
+/* SVG */
+svg{
+  width:280px;
+}
+
+/* LAZER ÇİÇEK */
+.laser{
+  fill:none;
+  stroke:#b14cff;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:2000;
+  stroke-dashoffset:2000;
+  filter:
+    drop-shadow(0 0 6px #b14cff)
+    drop-shadow(0 0 18px #b14cff)
+    drop-shadow(0 0 36px #b14cff);
+  animation: draw 4s ease forwards, flicker 2.5s infinite;
+}
+
+@keyframes draw{
+  to{ stroke-dashoffset:0; }
+}
+
+@keyframes flicker{
+  0%,100%{ opacity:1 }
+  50%{ opacity:.85 }
+}
+
+/* DEMET YAZISI */
+.demet-text{
+  position:fixed;
+  bottom:6vh;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:clamp(3rem,8vw,6rem);
+  font-weight:800;
+  letter-spacing:0.6rem;
+  color:#b14cff;
+  opacity:0;
+  text-shadow:
+    0 0 10px #b14cff,
+    0 0 20px #b14cff,
+    0 0 40px #8a2be2,
+    0 0 80px #5f00ff;
+  animation:
+    demetFadeIn 1.5s ease forwards,
+    demetGlow 3s ease-in-out infinite,
+    demetGlitch 2.5s infinite;
+  animation-delay:4.5s;
+  pointer-events:none;
+}
+
+/* yazı animasyonları */
+@keyframes demetFadeIn{
+  from{
+    opacity:0;
+    transform:translateX(-50%) translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes demetGlow{
+  0%,100%{
+    text-shadow:
+      0 0 10px #b14cff,
+      0 0 20px #b14cff,
+      0 0 40px #8a2be2;
+  }
+  50%{
+    text-shadow:
+      0 0 20px #ff4fd8,
+      0 0 40px #b14cff,
+      0 0 80px #5f00ff;
+  }
+}
+
+@keyframes demetGlitch{
+  0%,100%{ transform:translateX(-50%); }
+  20%{ transform:translateX(-49.5%); }
+  40%{ transform:translateX(-50.5%); }
+  60%{ transform:translateX(-49%); }
+  80%{ transform:translateX(-50.2%); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<svg viewBox="0 0 300 420">
+  <!-- sap -->
+  <path class="laser"
+    d="M150 400
+       C145 320 155 260 150 200" />
+
+  <!-- yaprak -->
+  <path class="laser"
+    d="M150 260
+       C90 240 90 200 130 210" />
+
+  <!-- çiçek kafa -->
+  <path class="laser"
+    d="M150 170
+       C120 140 100 110 130 90
+       C150 70 190 80 200 110
+       C215 145 185 170 150 170 Z" />
+</svg>
+
+</div>
+
+<div class="demet-text">DEMET</div>
+
+</body>
+</html>
